@@ -1,0 +1,27 @@
+
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+<!--    <bean id="dev1" class="org.example.Dev">-->
+<!--        <property name="age" value="12"/>-->
+<!--        <property name="laptop" ref="lap1"/>-->
+<!--        <constructor-arg value="14"/>-->
+<!--        <constructor-arg ref="lap1"/>-->
+<!--    </bean>-->
+
+    <bean id="dev" class="org.example.Dev" autowire="byType">
+<!--        <property name="com" ref="com"/>-->
+    </bean>
+<!--    <bean id="laptop" class="org.example.Laptop">-->
+<!--    </bean>-->
+    <bean id="com" class="org.example.Laptop" primary="true">
+    </bean>
+    <bean id="com1" class="org.example.Desktop">
+
+    </bean>
+</beans>
