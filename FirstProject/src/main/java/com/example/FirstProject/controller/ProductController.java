@@ -3,6 +3,8 @@ package com.example.FirstProject.controller;
 import com.example.FirstProject.model.Product;
 import com.example.FirstProject.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
@@ -22,13 +24,20 @@ public class ProductController {
     }
 
     @GetMapping("/products")
-    public List<Product> getProducts() {
-        return service.getProducts();
+    public ResponseEntity<List<Product>> getProducts() {
+        return new ResponseEntity<>(service.getProducts(), HttpStatus.OK);
     }
 
-    @GetMapping("/products/{id}")
-    public Product getProduct(@PathVariable int id) {
-        return service.getProduct(id);
+    @GetMapping("/product/{id}")
+    public ResponseEntity<Product> getProduct(@PathVariable int id) {
+
+        Product product = service.getProduct(id);
+
+        if (product != null) {
+            return new ResponseEntity<>(product,  HttpStatus.OK) ;
+        }else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
     }
 
     @PostMapping("/products")

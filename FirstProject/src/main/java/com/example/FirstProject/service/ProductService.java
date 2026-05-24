@@ -18,7 +18,7 @@ public class ProductService {
     }
 
     public Product getProduct(int id) {
-        return repo.findById(id).get();
+        return repo.findById(id).orElse(null);
     }
 
     public void addProduct(Product product) {
